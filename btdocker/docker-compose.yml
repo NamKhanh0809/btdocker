@@ -1,0 +1,9 @@
+services:
+  web-upload:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      # Dòng này cực quan trọng: Nó nối thư mục uploads ở máy bạn
+      # với thư mục uploads trong container.
+      - ./uploads:/app/uploads

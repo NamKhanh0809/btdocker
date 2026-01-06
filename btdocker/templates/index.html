@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+
+<head>
+    <title>Upload Ảnh Docker</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .box {
+            border: 2px dashed #333;
+            padding: 20px;
+            margin: 20px auto;
+            width: 300px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Docker file Uploader</h1>
+    <h1>Nguyễn Trần Nam Khánh</h1>
+    <h1>29219064936</h1>
+    {% if filename %}
+    <div class="box">
+        <h3 style="color: green;">Thành công!</h3>
+        <img src="{{ url_for('uploaded_file', filename=filename) }}?v={{ time }}">
+        <p>{{ filename }}</p>
+    </div>
+    <a href="/" class="btn">⬅ Upload ảnh khác</a>
+
+    {% else %}
+    <div class="box">
+        <form method=post enctype=multipart/form-data>
+            <input type=file name=file required>
+            <br><br>
+            <input type=submit value="Tải lên ngay" style="cursor: pointer;">
+        </form>
+    </div>
+    {% endif %}
+
+</body>
+
+</html>
